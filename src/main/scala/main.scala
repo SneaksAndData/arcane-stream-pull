@@ -49,7 +49,15 @@ object main extends ZIOAppDefault:
           settings = context.asInstanceOf[PullStreamPluginContext].source.configuration
           client <- ZIO.attempt {
             val builder = DynamoDbClient.builder().region(Region.of(settings.region))
-            settings.endpoint.foreach(ep => builder.endpointOverride(URI.create(ep)))
+            // The SDK rejects an endpoint override combined with dual-stack, so the two are mutually exclusive:
+            //  - override set (DynamoDB Local, dev stacks): use it as-is, dual-stack explicitly off.
+            //  - no override (real AWS): use the dual-stack host (dynamodb.<region>.api.aws). It has both A and AAAA
+            //    records, so it works on IPv4 and IPv6-only nodes. The default host (<account>.ddb.<region>.amazonaws.com)
+            //    is IPv4-only and times out on IPv6-only clusters.
+            // Set explicitly so the result does not depend on AWS_USE_DUALSTACK_ENDPOINT or profile config.
+            settings.endpoint match
+              case Some(ep) => builder.endpointOverride(URI.create(ep)).dualstackEnabled(false)
+              case None     => builder.dualstackEnabled(true)
             builder.build()
           }
         yield client
