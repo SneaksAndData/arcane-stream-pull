@@ -31,14 +31,14 @@ lazy val plugin = (project in file("."))
   .settings(
     name                                      := "arcane-stream-pull",
     idePackagePrefix                          := Some("com.sneaksanddata.arcane.stream_pull"),
-    libraryDependencies += "com.sneaksanddata" % "arcane-framework_3"              % "2.3.2-53-g48ac977",
+    libraryDependencies += "com.sneaksanddata" % "arcane-framework_3"              % "2.4.0",
 
     // Test dependencies
     libraryDependencies += "org.scalatest"    %% "scalatest"               % "3.2.20" % Test,
     libraryDependencies += "org.scalatest"    %% "scalatest-flatspec"      % "3.2.20" % Test,
     libraryDependencies += "dev.zio"          %% "zio-test"                % "2.1.27" % Test,
     libraryDependencies += "dev.zio"          %% "zio-test-sbt"            % "2.1.27" % Test,
-    libraryDependencies += "com.sneaksanddata" % "arcane-framework-test_3" % "0.3.1-2-g404ebe4"  % Test,
+    libraryDependencies += "com.sneaksanddata" % "arcane-framework-test_3" % "0.4.0"  % Test,
 
     assembly / mainClass := Some("com.sneaksanddata.arcane.stream_pull.main"),
 
