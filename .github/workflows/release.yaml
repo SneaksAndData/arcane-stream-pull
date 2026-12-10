@@ -17,4 +17,4 @@ jobs:
         uses: SneaksAndData/github-actions/semver_release@31b76f0228d0e2cbf658dba8f44bfee7e606e436 # v0.1.14
         with:
           major_v: 0
-          minor_v: 4
+          minor_v: 5

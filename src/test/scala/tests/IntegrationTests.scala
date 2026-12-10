@@ -11,7 +11,7 @@ import com.sneaksanddata.arcane.framework.testkit.setups.FrameworkTestSetup.prep
 import com.sneaksanddata.arcane.framework.testkit.verifications.FrameworkVerificationUtilities.{clearTarget, readTarget}
 import com.sneaksanddata.arcane.framework.testkit.zioutils.ZKit.{liveSeed, runOrFail}
 import com.sneaksanddata.arcane.framework.utils.HashUtils
-import com.sneaksanddata.arcane.pull_stream_plugin_context.models.app.PullStreamPluginContext
+import com.sneaksanddata.arcane.stream_pull.models.app.PullStreamPluginContext
 import software.amazon.awssdk.regions.Region
 import software.amazon.awssdk.services.dynamodb.DynamoDbClient
 import software.amazon.awssdk.services.dynamodb.model.*

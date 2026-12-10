@@ -1,4 +1,4 @@
-package com.sneaksanddata.arcane.pull_stream_plugin_context
+package com.sneaksanddata.arcane.stream_pull
 package models.app
 
 import com.sneaksanddata.arcane.framework.models.settings.sources.modification.DefaultDataRowModificationSettings
