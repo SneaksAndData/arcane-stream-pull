@@ -1,17 +1,18 @@
 package com.sneaksanddata.arcane.stream_pull
 
+import models.app.PullStreamPluginContext
+
 import com.sneaksanddata.arcane.framework.extensions.ZExtensions.*
 import com.sneaksanddata.arcane.framework.logging.ZIOLogAnnotations.zlog
 import com.sneaksanddata.arcane.framework.models.app.PluginStreamContext
 import com.sneaksanddata.arcane.framework.models.schemas.ArcaneSchema
-import com.sneaksanddata.arcane.framework.services.base.SchemaProvider
 import com.sneaksanddata.arcane.framework.plugins.LayerAssemblies
 import com.sneaksanddata.arcane.framework.plugins.pullstream.Services
 import com.sneaksanddata.arcane.framework.services.app.base.StreamRunnerService
 import com.sneaksanddata.arcane.framework.services.app.{GenericStreamRunnerService, StreamGraphResolver}
+import com.sneaksanddata.arcane.framework.services.base.SchemaProvider
 import com.sneaksanddata.arcane.framework.services.iceberg.IcebergTablePropertyManager
 import com.sneaksanddata.arcane.framework.services.pullstream.PullStreamingSource
-import com.sneaksanddata.arcane.pull_stream_plugin_context.models.app.PullStreamPluginContext
 import software.amazon.awssdk.regions.Region
 import software.amazon.awssdk.services.dynamodb.DynamoDbClient
 import zio.*
@@ -46,16 +47,16 @@ object main extends ZIOAppDefault:
       ZIO.fromAutoCloseable {
         for
           context <- ZIO.service[PluginStreamContext]
-          settings = context.asInstanceOf[PullStreamPluginContext].source.configuration
+          settings = context.asInstanceOf[PullStreamPluginContext].source
           client <- ZIO.attempt {
-            val builder = DynamoDbClient.builder().region(Region.of(settings.region))
+            val builder = DynamoDbClient.builder().region(Region.of(settings.configuration.region))
             // The SDK rejects an endpoint override combined with dual-stack, so the two are mutually exclusive:
             //  - override set (DynamoDB Local, dev stacks): use it as-is, dual-stack explicitly off.
             //  - no override (real AWS): use the dual-stack host (dynamodb.<region>.api.aws). It has both A and AAAA
             //    records, so it works on IPv4 and IPv6-only nodes. The default host (<account>.ddb.<region>.amazonaws.com)
             //    is IPv4-only and times out on IPv6-only clusters.
             // Set explicitly so the result does not depend on AWS_USE_DUALSTACK_ENDPOINT or profile config.
-            settings.endpoint match
+            settings.configuration.endpoint match
               case Some(ep) => builder.endpointOverride(URI.create(ep)).dualstackEnabled(false)
               case None     => builder.dualstackEnabled(true)
             builder.build()

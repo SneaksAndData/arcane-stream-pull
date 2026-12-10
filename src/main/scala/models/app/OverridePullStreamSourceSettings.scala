@@ -1,9 +1,10 @@
-package com.sneaksanddata.arcane.pull_stream_plugin_context
+package com.sneaksanddata.arcane.stream_pull
 package models.app
 
 import com.sneaksanddata.arcane.framework.models.settings.sources.modification.DefaultOverrideDataRowModificationSettings
 import com.sneaksanddata.arcane.framework.models.settings.sources.pullstream.DefaultPullStreamSourceSettings
 import com.sneaksanddata.arcane.framework.models.settings.sources.{
+  DefaultOverrideSourceBufferingSettings,
   DefaultSourceBufferingSettings,
   OverrideStreamSourceSettings
 }
@@ -14,7 +15,7 @@ import upickle.ReadWriter
   */
 case class OverridePullStreamSourceSettings(
     override val configuration: Option[DefaultPullStreamSourceSettings] = None,
-    override val buffering: Option[DefaultSourceBufferingSettings] = None,
+    override val buffering: Option[DefaultOverrideSourceBufferingSettings] = None,
     override val modifications: Option[DefaultOverrideDataRowModificationSettings] = None
 ) extends OverrideStreamSourceSettings derives ReadWriter:
   override type SourceSettingsOverrideType = DefaultPullStreamSourceSettings

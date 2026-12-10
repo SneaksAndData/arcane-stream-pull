@@ -1,4 +1,4 @@
-ThisBuild / version                   := "1.3.0-SNAPSHOT"
+ThisBuild / version                   := "0.5.0-SNAPSHOT"
 ThisBuild / trackInternalDependencies := TrackLevel.TrackIfMissing
 ThisBuild / exportJars                := true
 ThisBuild / scalaVersion              := "3.9.0"
