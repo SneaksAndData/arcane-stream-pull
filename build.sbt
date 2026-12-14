@@ -36,8 +36,8 @@ lazy val plugin = (project in file("."))
     // Test dependencies
     libraryDependencies += "org.scalatest"    %% "scalatest"               % "3.2.20" % Test,
     libraryDependencies += "org.scalatest"    %% "scalatest-flatspec"      % "3.2.20" % Test,
-    libraryDependencies += "dev.zio"          %% "zio-test"                % "2.1.27" % Test,
-    libraryDependencies += "dev.zio"          %% "zio-test-sbt"            % "2.1.27" % Test,
+    libraryDependencies += "dev.zio"          %% "zio-test"                % "2.1.28" % Test,
+    libraryDependencies += "dev.zio"          %% "zio-test-sbt"            % "2.1.28" % Test,
     libraryDependencies += "com.sneaksanddata" % "arcane-framework-test_3" % "0.4.0"  % Test,
 
     assembly / mainClass := Some("com.sneaksanddata.arcane.stream_pull.main"),
